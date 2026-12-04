@@ -784,6 +784,17 @@
     <string name="workbench_zoom_in">放大，当前 %1$s</string>
     <string name="workbench_zoom_set">设置倍率 %1$s</string>
     <string name="workbench_finishing_unsupported_title">此格式不支持工作台装饰</string>
-    <string name="workbench_finishing_unsupported_body">边框和日期只能打印在 8 位 JPEG、PNG 或 Ultra HDR 成片上。已中止 %1$s 导出，避免静默丢弃装饰。</string>
+    <string name="workbench_finishing_unsupported_body">边框和日期只能打印在 8 位 JPEG 或 PNG 成片上。已中止 %1$s 导出，避免装饰被静默丢弃或错位。</string>
     <string name="workbench_finishing_unsupported_ok">知道了</string>
+    <string name="workbench_action_camera">相机</string>
+    <string name="workbench_action_light_table">观片台</string>
+    <string name="workbench_open_camera_desc">返回相机取景</string>
+    <string name="workbench_open_light_table_desc">打开观片台</string>
+    <string name="workbench_tab_film">胶卷</string>
+    <string name="workbench_tab_meter">调校</string>
+    <string name="workbench_tab_finish">装裱</string>
+    <string name="workbench_film_drawer_desc">切换胶卷</string>
+    <string name="workbench_border_polaroid">拍立得</string>
+    <string name="workbench_border_film35">35mm 齿孔</string>
+    <string name="workbench_date_quartz">石英红字</string>
 </resources>

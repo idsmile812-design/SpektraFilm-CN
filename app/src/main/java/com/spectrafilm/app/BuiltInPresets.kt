@@ -123,7 +123,12 @@ object BuiltInPresets {
         presetGroupRes(group)?.let(ctx::getString) ?: group
 
     /** Apply a built-in preset's authored params onto [into]. Omitted fields are untouched. */
-    fun apply(preset: BuiltInPreset, into: ParamsState) = applyParams(preset.params, into)
+    fun apply(preset: BuiltInPreset, into: ParamsState) {
+        // Clear any workbench-only display EV before applying a preset so darkroom switches
+        // never inherit an invisible post-engine exposure offset.
+        into.displayExposureEv = 0f
+        applyParams(preset.params, into)
+    }
 
     // --- nested-schema mapping (engine SpektraParams camelCase) -> ParamsState ---
 

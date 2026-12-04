@@ -140,7 +140,7 @@ internal fun CameraCaptureScreen(
         onDispose {
             captureGeneration++
             if (activity?.isChangingConfigurations != true) {
-                pendingFile?.let { runCatching { store.discard(it) } }
+                pendingPath?.let { runCatching { store.discard(File(it)) } }
             }
         }
     }
@@ -391,6 +391,8 @@ internal fun CameraPreview(
      * old standalone capture screen keeps working unchanged.
      */
     zoomRatio: Float? = null,
+    /** Hands out the PreviewView so callers can build correctly oriented metering points. */
+    onPreviewView: ((PreviewView) -> Unit)? = null,
 ) {
     val currentOnStatus by rememberUpdatedState(onStatus)
     var currentCapture by remember { mutableStateOf<ImageCapture?>(null) }
@@ -401,6 +403,7 @@ internal fun CameraPreview(
             scaleType = PreviewView.ScaleType.FILL_CENTER
         }
     }
+    LaunchedEffect(previewView) { onPreviewView?.invoke(previewView) }
     DisposableEffect(lensFacing, lifecycleOwner) {
         var disposed = false
         var provider: ProcessCameraProvider? = null
@@ -436,7 +439,8 @@ internal fun CameraPreview(
                         capture,
                     )
                     val canFlip = runCatching {
-                        provider?.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA) == true
+                        provider?.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA) == true &&
+                            provider?.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA) == true
                     }.getOrDefault(false)
                     val zoomState = camera?.cameraInfo?.zoomState
                     val current = zoomState?.value

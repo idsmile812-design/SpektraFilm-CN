@@ -781,6 +781,17 @@
     <string name="workbench_zoom_in">Zoom in, currently %1$s</string>
     <string name="workbench_zoom_set">Set zoom %1$s</string>
     <string name="workbench_finishing_unsupported_title">Finishing not supported</string>
-    <string name="workbench_finishing_unsupported_body">A border or date can only be printed on 8-bit JPEG, PNG, or Ultra HDR photos. The %1$s export was stopped so the decoration is not silently dropped.</string>
+    <string name="workbench_finishing_unsupported_body">A border or date can only be printed on 8-bit JPEG or PNG photos. The %1$s export was stopped so the decoration is not silently dropped or misaligned.</string>
     <string name="workbench_finishing_unsupported_ok">OK</string>
+    <string name="workbench_action_camera">Camera</string>
+    <string name="workbench_action_light_table">Light Table</string>
+    <string name="workbench_open_camera_desc">Return to camera viewfinder</string>
+    <string name="workbench_open_light_table_desc">Open light table</string>
+    <string name="workbench_tab_film">Film</string>
+    <string name="workbench_tab_meter">Meter</string>
+    <string name="workbench_tab_finish">Finish</string>
+    <string name="workbench_film_drawer_desc">Choose film stock</string>
+    <string name="workbench_border_polaroid">Polaroid</string>
+    <string name="workbench_border_film35">35mm Film</string>
+    <string name="workbench_date_quartz">Quartz \'98</string>
 </resources>

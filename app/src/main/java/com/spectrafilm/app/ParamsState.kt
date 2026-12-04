@@ -277,6 +277,7 @@ class ParamsState {
 
     /** Reset to the engine defaults for the given profile pair. */
     fun loadFrom(p: SpektraParams) {
+        displayExposureEv = 0f
         filmProfile = p.filmProfile
         printProfile = p.printProfile
 

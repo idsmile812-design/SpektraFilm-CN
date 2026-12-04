@@ -202,4 +202,38 @@ class WorkbenchSelectionTest {
         assertFalse(minus.filmRender.grain.active)
         assertFalse(minus.filmRender.halation.active)
     }
+
+    @Test
+    fun switchingPresetOrResettingStateClearsWorkbenchDisplayExposure() {
+        val state = adjusted(WorkbenchSelection(exposureEv = 1.5f))
+        assertEquals(1.5f, state.displayExposureEv)
+
+        BuiltInPresets.apply(preset(), state)
+        assertEquals(0f, state.displayExposureEv)
+
+        state.displayExposureEv = -1.2f
+        state.loadFrom(ParamsState().toParams())
+        assertEquals(0f, state.displayExposureEv)
+    }
+
+    @Test
+    fun rollFrameCounterAdvancesWrapsAt36AndRoundTripsJson() {
+        val fresh = WorkbenchSelection()
+        assertEquals(0, fresh.frameCount)
+        assertEquals(1, fresh.nextFrame)
+
+        val shot1 = fresh.advanceFrame()
+        assertEquals(1, shot1.frameCount)
+        assertEquals(2, shot1.nextFrame)
+        assertEquals(shot1, WorkbenchSelection.fromJson(shot1.toJson().toString()))
+
+        val lastFrame = WorkbenchSelection(frameCount = WorkbenchSelection.ROLL_LENGTH)
+        assertEquals(1, lastFrame.nextFrame)
+        assertEquals(1, lastFrame.advanceFrame().frameCount)
+
+        // Legacy JSON without "frame" defaults safely to 0
+        val legacy = WorkbenchSelection.fromJson("""{"version":2,"preset":"test"}""")
+        assertEquals(0, legacy.frameCount)
+        assertEquals(1, legacy.nextFrame)
+    }
 }

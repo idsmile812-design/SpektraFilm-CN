@@ -19,7 +19,16 @@ internal data class WorkbenchSelection(
     val border: WorkbenchBorder = WorkbenchBorder.NONE,
     val date: WorkbenchDate = WorkbenchDate.OFF,
     val captureTimestampMs: Long = 0L,
+    /** Frames already exposed on the loaded roll, 0..[ROLL_LENGTH]. UI-only, never reaches the engine. */
+    val frameCount: Int = 0,
 ) {
+    /** The frame number the next press of the shutter will expose (1-based, wraps to a new roll). */
+    val nextFrame: Int
+        get() = if (frameCount.coerceIn(0, ROLL_LENGTH) >= ROLL_LENGTH) 1 else frameCount.coerceAtLeast(0) + 1
+
+    /** One exposure: advance the counter, starting a fresh roll after the last frame. */
+    fun advanceFrame(): WorkbenchSelection = copy(frameCount = nextFrame)
+
     fun toJson(): JSONObject = JSONObject()
         .put("version", 2)
         .put("preset", presetId)
@@ -31,6 +40,7 @@ internal data class WorkbenchSelection(
         .put("border", border.name)
         .put("date", date.name)
         .put("captureTimestampMs", captureTimestampMs.coerceIn(0L, WORKBENCH_MAX_CAPTURE_TIMESTAMP_MS))
+        .put("frame", frameCount.coerceIn(0, ROLL_LENGTH))
 
     fun finishingConfig(): WorkbenchFinishingConfig =
         WorkbenchFinishingConfig(
@@ -66,6 +76,7 @@ internal data class WorkbenchSelection(
     companion object {
         const val DEFAULT_PRESET_ID = "portra400_endura_wedding"
         const val JSON_VERSION = 2
+        const val ROLL_LENGTH = 36
 
         fun fromJson(raw: String): WorkbenchSelection {
             if (raw.isBlank()) return WorkbenchSelection()
@@ -90,6 +101,7 @@ internal data class WorkbenchSelection(
                         "captureTimestampMs",
                         default.captureTimestampMs,
                     ),
+                    frameCount = json.optInt("frame", 0).coerceIn(0, ROLL_LENGTH),
                 )
             }.getOrElse { WorkbenchSelection() }
         }

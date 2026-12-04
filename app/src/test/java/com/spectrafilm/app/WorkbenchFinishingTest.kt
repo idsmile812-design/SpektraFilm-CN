@@ -158,4 +158,76 @@ class WorkbenchFinishingTest {
             none, white, black, date, dateTime, early, late,
         ).map { it.cacheKey() }.size)
     }
+
+    @Test
+    fun highResolutionDateStampScalesProportionallyWithPreview() {
+        val config = WorkbenchFinishingConfig(
+            border = WorkbenchBorder.WHITE,
+            date = WorkbenchDate.DATE,
+            captureTimestampMs = 1_788_357_780_000L,
+        )
+        val preview = layout(1200, 1600, config)
+        val highRes = layout(6000, 8000, config)
+
+        assertEquals(preview.dateTextSizePx * 5f, highRes.dateTextSizePx, 0.01f)
+    }
+
+    @Test
+    fun polaroidAndFilm35mmAndQuartzDatePreserveImageAndProduceDistinctKeys() {
+        val ts = 1_788_357_780_000L // 2026-09-02 UTC
+        val polaroid = layout(
+            1200,
+            1600,
+            WorkbenchFinishingConfig(
+                border = WorkbenchBorder.POLAROID,
+                date = WorkbenchDate.DATE,
+                captureTimestampMs = ts,
+            ),
+        )
+        assertTrue(polaroid.hasFrame)
+        assertEquals(WorkbenchFinishingGeometry.POLAROID_PAPER, polaroid.background)
+        assertTrue(
+            "Polaroid bottom chin must be taller than top border",
+            (polaroid.outputHeight - polaroid.imageTop - 1600) > polaroid.imageTop * 2,
+        )
+        assertTrue(polaroid.dateBaseline > polaroid.imageTop + 1600)
+
+        val film35 = layout(
+            1600,
+            1200,
+            WorkbenchFinishingConfig(
+                border = WorkbenchBorder.FILM_35MM,
+                date = WorkbenchDate.QUARTZ,
+                captureTimestampMs = ts,
+            ),
+        )
+        assertTrue(film35.hasFrame)
+        assertEquals(WorkbenchFinishingGeometry.FILM_BASE, film35.background)
+        assertEquals("'26 09 02", film35.dateText)
+        assertTrue(
+            "Quartz date prints inside the photo lower-right corner",
+            film35.dateBaseline < film35.imageTop + 1200,
+        )
+
+        val quartzOnly = layout(
+            1600,
+            1200,
+            WorkbenchFinishingConfig(
+                border = WorkbenchBorder.NONE,
+                date = WorkbenchDate.QUARTZ,
+                captureTimestampMs = ts,
+            ),
+        )
+        assertEquals(1600, quartzOnly.outputWidth)
+        assertEquals(1200, quartzOnly.outputHeight)
+        assertEquals("'26 09 02", quartzOnly.dateText)
+
+        val keys = setOf(
+            WorkbenchFinishingConfig(border = WorkbenchBorder.POLAROID).cacheKey(),
+            WorkbenchFinishingConfig(border = WorkbenchBorder.FILM_35MM).cacheKey(),
+            WorkbenchFinishingConfig(date = WorkbenchDate.QUARTZ, captureTimestampMs = ts).cacheKey(),
+            WorkbenchFinishingConfig(border = WorkbenchBorder.POLAROID, date = WorkbenchDate.QUARTZ, captureTimestampMs = ts).cacheKey(),
+        )
+        assertEquals(4, keys.size)
+    }
 }

@@ -5069,7 +5069,8 @@ class MainActivity : ComponentActivity() {
                                 }
                             if (!exportFinishing.isIdentity &&
                                 (outputDescriptor.format.isHighBitDepth() ||
-                                    outputDescriptor.format == ExportFormat.SCENE_LINEAR_TIFF)
+                                    outputDescriptor.format == ExportFormat.SCENE_LINEAR_TIFF ||
+                                    outputDescriptor.format == ExportFormat.ULTRA_HDR)
                             ) {
                                 finishingUnsupportedFormat = outputDescriptor.format
                                 return@export
@@ -5578,6 +5579,15 @@ class MainActivity : ComponentActivity() {
                     presets = builtInGroups.values.flatten(),
                     preview = preview,
                     photoMode = !cameraOpen && sourceKind != SourceKind.DEMO,
+                    hasPhoto = sourceKind != SourceKind.DEMO,
+                    onOpenCamera = { cameraOpen = true },
+                    onOpenLightTable = {
+                        if (sourceKind != SourceKind.DEMO) {
+                            cameraOpen = false
+                            activeCategory = null
+                            applyWorkbenchSelection(workbenchSelection)
+                        }
+                    },
                     onApplyPreset = { preset ->
                         val updated = workbenchSelection.copy(presetId = preset.id)
                         workbenchSelection = updated

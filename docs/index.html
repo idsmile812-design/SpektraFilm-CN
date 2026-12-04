@@ -3,51 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14201D">
+  <meta name="theme-color" content="#F3EEE9">
   <meta name="description" content="光谱胶片 SpektraFilm CN：开源、离线的 Android 光谱胶片模拟。下载 0.14.0 先锋实体机身与独立观片台测试版。">
   <title>光谱胶片 SpektraFilm CN — 让一束光，重新经过胶片</title>
+  <link rel="icon" type="image/png" href="site/app-icon.png">
   <link rel="stylesheet" href="site/style.css">
 </head>
 <body id="top">
   <a class="skip-link" href="#download">跳到下载信息</a>
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="光谱胶片首页">
-      <span class="spectrum" aria-hidden="true"></span>
-      <span>光谱胶片</span>
-      <small>SPEKTRAFILM CN</small>
+      <img class="wordmark-icon" src="site/app-icon.png" width="44" height="44" alt="">
+      <span class="wordmark-text">
+        <strong>光谱胶片</strong>
+        <small>SPEKTRAFILM CN</small>
+      </span>
     </a>
     <nav aria-label="页面导航">
       <a href="#features">功能</a>
+      <a href="#download">下载</a>
       <a href="#verification">验证</a>
-      <a href="site/update-poster-0.14.0.png">更新长图</a>
       <a href="https://github.com/idsmile812-design/SpektraFilm-CN">源码</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow">OPEN SOURCE · ANDROID 7.0+</p>
-        <h1 id="hero-title">让一束光，<br><em>重新经过胶片。</em></h1>
-        <p class="hero-intro">不是给照片蒙上一层滤镜，而是让光谱穿过负片、放大机、相纸与扫描仪。一屏先锋拍摄机身与独立暗房观片台彻底分离，所有处理都在你的手机上离线进行。</p>
-        <div class="actions">
-          <a class="button button-primary" href="https://github.com/idsmile812-design/SpektraFilm-CN/releases/download/cn-v0.14.0-test/spektrafilm-cn-0.14.0-debug.apk">
-            <span>下载 Android 测试版</span><small>APK · 41.4 MB</small>
-          </a>
-          <a class="button button-secondary" href="site/update-poster-0.14.0.png">查看 0.14 更新长图</a>
-        </div>
-        <p class="release-line"><span>v0.14.0 (17)</span><span>测试证书签名</span><span>无 INTERNET 权限</span></p>
-      </div>
+    <div class="hero-wrap">
+      <!-- Avant-garde eccentric optical arcs & crimson ribbon sweep echoing the camera deck -->
+      <svg class="hero-art" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="1060" cy="430" r="320" fill="none" stroke="#C8BDB4" stroke-opacity="0.55" stroke-width="1.2"/>
+        <circle cx="1060" cy="430" r="460" fill="none" stroke="#DDD4CC" stroke-opacity="0.7" stroke-width="1.2"/>
+        <line x1="760" y1="820" x2="1440" y2="120" stroke="#C8BDB4" stroke-opacity="0.45" stroke-width="1.2"/>
+        <path d="M 880 730 C 1020 650, 1140 560, 1360 520" fill="none" stroke="#B53841" stroke-opacity="0.48" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
 
-      <figure class="film-figure">
-        <div class="film-strip">
-          <div class="film-leader" aria-hidden="true">SPEKTRA · 0.14</div>
-          <img src="site/app-gallery.png" width="1080" height="2400" alt="光谱胶片 0.14.0 真实应用画面：暖瓷白与绯红配色先锋相机机身、36 张卷计数、点击对焦、滑动卷尺曝光拨轮与断环瞳孔机械快门">
-          <div class="film-tail" aria-hidden="true">光谱胶片 · 先锋机身</div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow-badge"><i></i>OPEN SOURCE · ANDROID 7.0+</div>
+          <h1 id="hero-title">让一束光，<br><em>重新经过胶片。</em></h1>
+          <p class="hero-intro">不是给照片蒙上一层滤镜，而是让光谱穿过负片、放大机、相纸与扫描仪。暖瓷白先锋实体机身与独立暗房观片台彻底分离，所有运算都在你的手机上纯离线完成。</p>
+          <div class="actions">
+            <a class="button button-primary" href="https://github.com/idsmile812-design/SpektraFilm-CN/releases/download/cn-v0.14.0-test/spektrafilm-cn-0.14.0-debug.apk">
+              <span>下载 Android 测试版</span><small>APK · 41.4 MB</small>
+            </a>
+            <a class="button button-secondary" href="https://github.com/idsmile812-design/SpektraFilm-CN">查看源码</a>
+          </div>
+          <p class="release-line"><span>v0.14.0 (17)</span><span>测试证书签名</span><span>无 INTERNET 权限</span></p>
         </div>
-        <figcaption><span>先锋实体机身 × 图标同源配色</span><span>实测画面 / ANDROID 15</span></figcaption>
-      </figure>
-    </section>
+
+        <figure class="phone-figure">
+          <div class="phone-shell">
+            <img src="site/app-gallery.png" width="1080" height="2400" alt="光谱胶片 0.14.0 真实应用画面：暖瓷白与绯红配色先锋相机机身、36 张卷计数、点击对焦、滑动卷尺曝光拨轮与断环瞳孔机械快门">
+            <div class="phone-tag"><span>01 / 36</span>35MM</div>
+          </div>
+          <figcaption><span>先锋实体机身 × 图标同源配色</span><span>实测画面 / ANDROID 15</span></figcaption>
+        </figure>
+      </section>
+    </div>
 
     <section class="proof-line" aria-label="构建验证摘要">
       <div><strong>720</strong><span>项单测通过</span></div>
@@ -61,14 +73,17 @@
       <h2 id="features-title">先锋实体机身，拍摄与观片台彻底分离。</h2>
       <div class="feature-grid">
         <article>
+          <span class="feature-num">01</span>
           <h3>图标同源先锋相机机身</h3>
           <p>暖瓷白机身、炭黑反色曝光块、偏心圆弧与绯红丝带刻线；新增 36 张真实卷计数、点击取景窗测光对焦框、滑动卷尺曝光拨轮与断环瞳孔机械快门（带触觉震动与帘幕黑闪）。</p>
         </article>
         <article>
+          <span class="feature-num">02</span>
           <h3>独立暗房观片台与悬浮抽屉</h3>
           <p>胶卷架（20 款原创插画）与工具箱以圆角浮层覆盖在取景器下方，取景尺寸全程不挤压；拍完进入中性黑曜底独立观片台，三栏 Dock 免滚动切卷、调校、装裱，随时一键返回相机。</p>
         </article>
         <article>
+          <span class="feature-num">03</span>
           <h3>拍立得、35mm 齿孔与石英红字</h3>
           <p>装裱新增拍立得宽底相纸、35mm 胶卷齿孔（带边码）与画面内红橙光晕石英日期 `'26 12 02`；高像素导出严格等比缩放，同时加固暗房曝光重置、临时文件清理与 Ultra HDR 校验。</p>
         </article>
@@ -81,7 +96,7 @@
         <h2 id="download-title">光谱胶片 0.14.0</h2>
         <p>这是供实际体验与反馈的测试版本，不是应用商店正式上架版。安装前请阅读下面的兼容性说明。</p>
         <a class="button button-primary" href="https://github.com/idsmile812-design/SpektraFilm-CN/releases/download/cn-v0.14.0-test/spektrafilm-cn-0.14.0-debug.apk">下载 spektrafilm-cn-0.14.0-debug.apk</a>
-        <a class="release-link" href="https://github.com/idsmile812-design/SpektraFilm-CN/releases/tag/cn-v0.14.0-test">查看 Release 与更新长图</a>
+        <a class="release-link" href="https://github.com/idsmile812-design/SpektraFilm-CN/releases/tag/cn-v0.14.0-test">查看 GitHub Release 与更新说明</a>
       </div>
       <dl class="metadata">
         <div><dt>版本</dt><dd>0.14.0 (17) · cn-v0.14.0-test</dd></div>
@@ -123,8 +138,8 @@
       </div>
       <ol class="install-steps">
         <li>下载 APK，在系统提示中允许此次来源安装。</li>
-        <li>打开“光谱胶片”，在同一张工作台选卷、拍照，或切换到照片模式。</li>
-        <li>若出现异常，从设置进入诊断页，复制或主动分享记录。</li>
+        <li>打开“光谱胶片”，在先锋机身中选卷、滑动调曝光与拍摄，或一键进入独立观片台加边框与日期。</li>
+        <li>若出现异常，从专业暗房设置进入诊断页，复制或主动分享记录。</li>
       </ol>
     </section>
   </main>

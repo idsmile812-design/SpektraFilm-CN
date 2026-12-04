@@ -53,7 +53,7 @@ button { font: inherit; }
 /* Header */
 .site-header {
   width: min(1240px, calc(100% - 64px));
-  min-height: 96px;
+  min-height: 78px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -122,11 +122,11 @@ button { font: inherit; }
   z-index: 1;
   width: min(1240px, calc(100% - 64px));
   margin: 0 auto;
-  padding: 68px 0 84px;
+  padding: 44px 0 64px;
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
   align-items: center;
-  gap: clamp(40px, 6vw, 96px);
+  gap: clamp(36px, 5vw, 84px);
 }
 .eyebrow, .section-label {
   margin: 0 0 18px;
@@ -236,10 +236,10 @@ h1 em {
 }
 .phone-shell {
   position: relative;
-  width: min(312px, 76vw);
-  padding: 11px;
+  width: min(276px, 72vw);
+  padding: 10px;
   background: #1C1A1F;
-  border-radius: 38px;
+  border-radius: 34px;
   border: 1.5px solid #3B3742;
   box-shadow:
     0 28px 68px rgba(34, 31, 37, 0.24),
